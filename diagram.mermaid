@@ -1,0 +1,42 @@
+---
+config:
+  theme: mc
+  layout: dagre
+---
+flowchart TD
+ subgraph s1["Turb. A Cooling Aparatus"]
+        n1["Cooling Tower A"]
+        n2["Cond. Coolant Pumps"]
+        n4["Condenser"]
+  end
+ subgraph s2["Turb. B Cooling Aparatus"]
+        n8["Cooling Tower A"]
+        n9["Cond. Coolant Pumps"]
+        n11["Condenser"]
+  end
+    n1 --> n2
+    n2 --> n4
+    n6["Bypass Valve (ADJ)"] --> n4 & n11
+    n7["Turbine Valve (ADJ)"] --> n5["Turbine A"] & n6 & n12["Turbine B"]
+    n4 --> n1
+    n8 --> n9
+    n9 --> n11
+    n11 --> n8
+    n13["Lake"] --> n2 & n9 & n1 & n8
+    n5 --> n4
+    n12 --> n11
+    n15["ECCS Tank"] --> n14["Core"]
+    n16["ISO Valves IN"] --> n14
+    n14 --> n17["ISO Valves OUT"]
+    s1 --> n18["Untitled Node"]
+    n1@{ shape: disk}
+    n8@{ shape: disk}
+    n9@{ shape: rect}
+    n11@{ shape: rect}
+    n7@{ shape: rect}
+    n5@{ shape: das}
+    n12@{ shape: das}
+    n13@{ shape: paper-tape}
+    n15@{ shape: rect}
+    n14@{ shape: diam}
+    style n13 stroke:#2962FF,fill:#2962FF,color:#FFFFFF
